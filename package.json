@@ -1,0 +1,15 @@
+{
+  "name": "mailman-ai-agent-mvp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fixture-first implementation workspace for the Mailman AI Agent MVP.",
+  "scripts": {
+    "check:fixture": "node -e \"const fs=require('fs'); const lines=fs.readFileSync('fixtures/sandbox-mailbox.jsonl','utf8').trim().split(/\\n+/); lines.forEach((line)=>JSON.parse(line)); console.log('fixture messages:', lines.length);\""
+  },
+  "devDependencies": {
+    "openclaw": "2026.4.14"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

@@ -43,3 +43,12 @@ Acceptance criteria:
 Use `fixtures/sandbox-mailbox.jsonl` as the first fake mailbox input.
 
 The next implementation block should only prove the hello flow. Do not build the full inbox summary, draft reply, or send/cancel flow in the same block.
+
+## Setup Status
+- OpenClaw npm package: `openclaw@2026.4.14`
+- Required runtime from npm metadata: Node `>=22.14.0`
+- Local fixture check: `npm run check:fixture`
+- 2026-04-16 result: fixture check passes with 3 fake messages.
+- 2026-04-16 blocker: system Node is `v18.19.1`, and `npm install` fails because an OpenClaw dependency requires Node 20+.
+
+Next setup step: install or activate Node 24 for this implementation workspace, then rerun `npm install` and the hello-flow command.
