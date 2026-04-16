@@ -1,0 +1,2 @@
+huggingface_hub==1.10.2
+llama-cpp-python[server]==0.3.20

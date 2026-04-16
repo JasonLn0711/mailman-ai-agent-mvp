@@ -54,5 +54,38 @@ The next implementation block should only prove the hello flow. Do not build the
 - 2026-04-16 update: Node `v24.14.1` works through `npx -p node@24`; `npm run install:node24` installed OpenClaw and created `package-lock.json`.
 - 2026-04-16 update: OpenClaw CLI is runnable through `npm run openclaw:version`, and profile `mailman-mvp` is configured to use `openai-codex/gpt-5.4` with Codex OAuth.
 - 2026-04-16 current blocker: the sandbox hello-flow command reaches OpenClaw local agent execution, but the provider returns an OpenAI-Codex rate-limit cooldown. No real mailbox was connected and no email was sent.
+- 2026-04-16 local fallback: downloaded `gemma-4-26B-A4B-it-UD-IQ4_NL.gguf` from `unsloth/gemma-4-26B-A4B-it-GGUF`, ran the fixture-only local hello flow, and saved a successful transcript at `transcripts/local-gemma-hello-20260416T102005Z.json`.
+- 2026-04-16 local endpoint: `npm run local-llm:server` exposes `local-gemma-mailman` at `http://127.0.0.1:8001/v1`; a small OpenAI-compatible chat completion test succeeded.
 
-Next setup step: retry `npm run openclaw:hello` after the provider cooldown clears, or configure an approved provider key / local model for the sandbox-only hello flow.
+Next setup step: wire the local `http://127.0.0.1:8001/v1` endpoint into OpenClaw as a local provider, or keep retrying `npm run openclaw:hello` after the hosted-provider cooldown clears.
+
+## Local GGUF Fallback
+If the hosted provider is unavailable, use a sandbox-only local model checkpoint before wiring a local provider into OpenClaw.
+
+Target model:
+
+```text
+unsloth/gemma-4-26B-A4B-it-GGUF
+gemma-4-26B-A4B-it-UD-IQ4_NL.gguf
+```
+
+Commands:
+
+```sh
+npm run local-llm:venv
+npm run local-llm:check-model
+npm run local-llm:download
+npm run local-llm:hello
+```
+
+Local model files live under `models/` and are intentionally ignored by Git. Local transcripts still live under `transcripts/` and are also ignored by default.
+
+This fallback has the same safety boundary as the OpenClaw hello flow: fixture-only input, no real mailbox, no credentials, and no email sending.
+
+Optional local server:
+
+```sh
+npm run local-llm:server
+```
+
+By default this exposes an OpenAI-compatible local endpoint at `http://127.0.0.1:8001/v1` with model alias `local-gemma-mailman`.

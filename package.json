@@ -9,7 +9,12 @@
     "install:node24": "npx -y -p node@24 -p npm@latest npm install",
     "openclaw:version": "npx -y -p node@24 node node_modules/.bin/openclaw --version",
     "openclaw:status": "npx -y -p node@24 node node_modules/.bin/openclaw --profile mailman-mvp models status --json",
-    "openclaw:hello": "scripts/openclaw-hello-flow.sh"
+    "openclaw:hello": "scripts/openclaw-hello-flow.sh",
+    "local-llm:venv": "python3 -m venv .venv && . .venv/bin/activate && python -m pip install --upgrade pip && python -m pip install -r requirements-local-llm.txt",
+    "local-llm:check-model": ". .venv/bin/activate && python scripts/check-local-model.py",
+    "local-llm:download": ". .venv/bin/activate && python scripts/download-local-model.py",
+    "local-llm:hello": ". .venv/bin/activate && python scripts/local-gguf-hello.py",
+    "local-llm:server": "scripts/start-local-gguf-server.sh"
   },
   "devDependencies": {
     "openclaw": "2026.4.14"
