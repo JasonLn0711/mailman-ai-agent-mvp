@@ -26,10 +26,10 @@ The planning, decision records, and agenda tracking live in the sibling repo:
 ## First Checkpoint
 Run one OpenClaw hello flow with a fake mailbox boundary and produce one action-log-shaped response.
 
-Reference command shape:
+Repeatable command:
 
 ```sh
-openclaw agent --message "Mailman hello flow: act as a safe email workflow assistant. Summarize what you would do for one sandbox mailbox, state that no email will be sent without explicit approval, and produce one JSONL-style action-log row." --thinking high
+npm run openclaw:hello
 ```
 
 Acceptance criteria:
@@ -47,8 +47,12 @@ The next implementation block should only prove the hello flow. Do not build the
 ## Setup Status
 - OpenClaw npm package: `openclaw@2026.4.14`
 - Required runtime from npm metadata: Node `>=22.14.0`
+- Workspace runtime target: Node `24` via `.nvmrc` or the `npx -p node@24` wrappers
 - Local fixture check: `npm run check:fixture`
 - 2026-04-16 result: fixture check passes with 3 fake messages.
 - 2026-04-16 blocker: system Node is `v18.19.1`, and `npm install` fails because an OpenClaw dependency requires Node 20+.
+- 2026-04-16 update: Node `v24.14.1` works through `npx -p node@24`; `npm run install:node24` installed OpenClaw and created `package-lock.json`.
+- 2026-04-16 update: OpenClaw CLI is runnable through `npm run openclaw:version`, and profile `mailman-mvp` is configured to use `openai-codex/gpt-5.4` with Codex OAuth.
+- 2026-04-16 current blocker: the sandbox hello-flow command reaches OpenClaw local agent execution, but the provider returns an OpenAI-Codex rate-limit cooldown. No real mailbox was connected and no email was sent.
 
-Next setup step: install or activate Node 24 for this implementation workspace, then rerun `npm install` and the hello-flow command.
+Next setup step: retry `npm run openclaw:hello` after the provider cooldown clears, or configure an approved provider key / local model for the sandbox-only hello flow.

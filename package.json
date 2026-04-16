@@ -4,7 +4,12 @@
   "private": true,
   "description": "Fixture-first implementation workspace for the Mailman AI Agent MVP.",
   "scripts": {
-    "check:fixture": "node -e \"const fs=require('fs'); const lines=fs.readFileSync('fixtures/sandbox-mailbox.jsonl','utf8').trim().split(/\\n+/); lines.forEach((line)=>JSON.parse(line)); console.log('fixture messages:', lines.length);\""
+    "check:fixture": "node -e \"const fs=require('fs'); const lines=fs.readFileSync('fixtures/sandbox-mailbox.jsonl','utf8').trim().split(/\\n+/); lines.forEach((line)=>JSON.parse(line)); console.log('fixture messages:', lines.length);\"",
+    "node24": "npx -y -p node@24 node -v",
+    "install:node24": "npx -y -p node@24 -p npm@latest npm install",
+    "openclaw:version": "npx -y -p node@24 node node_modules/.bin/openclaw --version",
+    "openclaw:status": "npx -y -p node@24 node node_modules/.bin/openclaw --profile mailman-mvp models status --json",
+    "openclaw:hello": "scripts/openclaw-hello-flow.sh"
   },
   "devDependencies": {
     "openclaw": "2026.4.14"
